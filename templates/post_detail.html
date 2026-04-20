@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Porsonal Blog - {{ .TitlePage }}</title>
+    </head>
+    <body>
+        <h1>{{ .Post.Title }}</h1>
+        <section>
+            <div>{{ .Post.PublishedAt }}</div>
+            <div>{{ .Post.Content }}</div>   
+        </section>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </body>
+</html>

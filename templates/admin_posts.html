@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>{{ .TitlePage }}</title>
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body>
+        <section class="p-4">
+            <div class="flex gap-100 items-center justify-between">
+                <h1 class="text-3xl">Personal Blog</h1>
+                <div class="pointer btn btn-primary"><a href="/admin/add/form">+ Add</a></div>
+            <div>
+        </section>
+        <section class="p-4">
+            <ul>
+                {{ range .Posts }}
+                    <li class="flex w-200 items-center justify-between mb-4">
+                        <div class="text-xl"><a href="/admin/edit/{{ .Slug }}">{{ .Title }}</a></div>
+                        <div>{{ .PublishedAt }}</div>
+                        <button type="button" hx-delete="/admin/delete/{{ .ID }}"
+                            class="pointer btn btn-error text-white">
+                            Delete
+                        </button>
+                    </li>
+                {{ end }}
+            </ul>
+        <section>
+
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+    </body>
+</html>
